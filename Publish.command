@@ -13,8 +13,26 @@ echo ""
 git add -A
 git commit -m "Update website $(date '+%Y-%m-%d %H:%M')" || echo "(No new changes to save.)"
 echo ""
+echo "Getting any changes made elsewhere..."
+if ! git pull --rebase --autostash; then
+  echo ""
+  echo "============================================="
+  echo "  STOPPED: couldn't merge changes from GitHub."
+  echo "  Nothing was published. Send Claude a"
+  echo "  screenshot of this window."
+  echo "============================================="
+  exit 1
+fi
+echo ""
 echo "Sending to GitHub..."
-git push
+if ! git push; then
+  echo ""
+  echo "============================================="
+  echo "  STOPPED: publishing failed."
+  echo "  Send Claude a screenshot of this window."
+  echo "============================================="
+  exit 1
+fi
 
 echo ""
 echo "============================================="
